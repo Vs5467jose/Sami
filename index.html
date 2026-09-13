@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Para Samira ✨ | Un rincón especial</title>
+  <meta name="description" content="Un rincón lleno de flores en tu color favorito para recordarte lo especial que eres.">
+  <meta name="theme-color" content="#1c0b20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Google Fonts: Editorial & Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Canvas Layers (Stars, floating rose petals, sparkles) -->
+  <canvas id="canvas-bg"></canvas>
+  <canvas id="canvas-sparkles"></canvas>
+  <div class="ambient-glow"></div>
+
+  <!-- Main Experience Wrapper -->
+  <main class="app-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="brand-badge">
+        <span>🧠</span>
+        <span>Para Samira</span>
+      </div>
+
+      <!-- Music Box Audio Synthesizer Toggle -->
+      <button class="audio-toggle-btn" id="audioToggleBtn" title="Activar/Silenciar música suave" aria-label="Control de sonido">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Phase 1: Psychology & Warmth Intro -->
+    <section class="hero-section">
+      <div class="intro-card" id="introCard">
+        <div class="psych-icon-bubble">🌸</div>
+        <span class="intro-tag">Un rincón para ti</span>
+        <h1>Para la futura psicóloga más consentida ✨</h1>
+        <p>
+          Dicen que quienes estudian la mente siempre cuidan, escuchan y sostienen a los demás... pero hoy este rincón es solo para ti. Para que te sientas cuidada, consentida y acompañada a la distancia.
+        </p>
+        
+        <button class="btn-bloom-main" id="btnBloom">
+          <span>🌸 Hacer florecer tu regalo</span>
+        </button>
+      </div>
+
+      <!-- Phase 2: Beautiful Blooming Bouquet & Letter Reveal -->
+      <div class="bloom-stage" id="bloomStage">
+        
+        <!-- High-End Interactive Vector Bouquet -->
+        <div class="bouquet-container" title="¡Toca las flores para hacer magia!">
+          <div class="bouquet-glow-aura"></div>
+          
+          <svg class="bouquet-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="roseGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fbcfe8" />
+                <stop offset="40%" stop-color="#fb7185" />
+                <stop offset="100%" stop-color="#e11d48" />
+              </linearGradient>
+              <linearGradient id="roseGradSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf2f8" />
+                <stop offset="50%" stop-color="#fda4af" />
+                <stop offset="100%" stop-color="#f43f5e" />
+              </linearGradient>
+              <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7b7" />
+                <stop offset="100%" stop-color="#059669" />
+              </linearGradient>
+            </defs>
+
+            <!-- Organic Stems -->
+            <path class="svg-stem" d="M100 190 Q98 135 100 78" />
+            <path class="svg-stem" d="M100 190 Q75 145 58 92" />
+            <path class="svg-stem" d="M100 190 Q125 145 142 92" />
+            <path class="svg-stem" d="M100 190 Q48 155 38 122" />
+            <path class="svg-stem" d="M100 190 Q152 155 162 122" />
+
+            <!-- Curved Leaves -->
+            <ellipse class="svg-leaf" cx="78" cy="145" rx="15" ry="7" fill="url(#leafGrad)" transform="rotate(-38 78 145)" />
+            <ellipse class="svg-leaf" cx="122" cy="145" rx="15" ry="7" fill="url(#leafGrad)" transform="rotate(38 122 145)" />
+            <ellipse class="svg-leaf" cx="68" cy="118" rx="13" ry="6" fill="url(#leafGrad)" transform="rotate(-42 68 118)" />
+            <ellipse class="svg-leaf" cx="132" cy="118" rx="13" ry="6" fill="url(#leafGrad)" transform="rotate(42 132 118)" />
+
+            <!-- Left Blossom (Rose) -->
+            <g transform="translate(58, 92)">
+              <circle class="svg-petal" cx="-9" cy="-7" r="14" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="9" cy="-7" r="14" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="0" cy="11" r="14" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="-8" cy="6" r="12" fill="url(#roseGradMain)" />
+              <circle class="svg-petal" cx="8" cy="6" r="12" fill="url(#roseGradMain)" />
+              <circle class="svg-center" cx="0" cy="0" r="8.5" fill="#fde047" />
+            </g>
+
+            <!-- Right Blossom (Rose) -->
+            <g transform="translate(142, 92)">
+              <circle class="svg-petal" cx="-9" cy="-7" r="14" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="9" cy="-7" r="14" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="0" cy="11" r="14" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="-8" cy="6" r="12" fill="url(#roseGradMain)" />
+              <circle class="svg-petal" cx="8" cy="6" r="12" fill="url(#roseGradMain)" />
+              <circle class="svg-center" cx="0" cy="0" r="8.5" fill="#fde047" />
+            </g>
+
+            <!-- Outer Left Mini Blossom -->
+            <g transform="translate(38, 122)">
+              <circle class="svg-petal" cx="-6" cy="-6" r="10" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="6" cy="-6" r="10" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="0" cy="8" r="10" fill="url(#roseGradSoft)" />
+              <circle class="svg-center" cx="0" cy="0" r="6" fill="#fde047" />
+            </g>
+
+            <!-- Outer Right Mini Blossom -->
+            <g transform="translate(162, 122)">
+              <circle class="svg-petal" cx="-6" cy="-6" r="10" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="6" cy="-6" r="10" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="0" cy="8" r="10" fill="url(#roseGradSoft)" />
+              <circle class="svg-center" cx="0" cy="0" r="6" fill="#fde047" />
+            </g>
+
+            <!-- Grand Central Rose -->
+            <g transform="translate(100, 72)">
+              <!-- Outer Petals Layer -->
+              <circle class="svg-petal" cx="0" cy="-16" r="18" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="-16" cy="-4" r="18" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="16" cy="-4" r="18" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="-10" cy="14" r="18" fill="url(#roseGradSoft)" />
+              <circle class="svg-petal" cx="10" cy="14" r="18" fill="url(#roseGradSoft)" />
+              
+              <!-- Mid Petal Layer -->
+              <circle class="svg-petal" cx="-7" cy="-6" r="13" fill="url(#roseGradMain)" />
+              <circle class="svg-petal" cx="7" cy="-6" r="13" fill="url(#roseGradMain)" />
+              <circle class="svg-petal" cx="0" cy="8" r="13" fill="url(#roseGradMain)" />
+
+              <!-- Inner Core Petals -->
+              <circle class="svg-petal" cx="0" cy="-3" r="9" fill="#fda4af" />
+              
+              <!-- Radiant Gold Center -->
+              <circle class="svg-center" cx="0" cy="0" r="9.5" fill="#fde047" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="touch-hint">
+          <span>✨ Toca el ramo para hacer magia</span>
+        </div>
+
+        <!-- Button to Reveal the Letter (Shown after flower blooms) -->
+        <button class="btn-open-letter" id="openLetterBtn" style="display: none;">
+          <span>💌 Leer tu carta especial</span>
+        </button>
+
+        <!-- Glassmorphism Editorial Letter Card -->
+        <article class="letter-card" id="letterCard">
+          <div class="letter-header">
+            <span class="letter-tag">
+              <span>🌸</span> Un detalle especial
+            </span>
+            <time class="letter-date" id="currentDateDisplay">Septiembre 2026</time>
+          </div>
+
+          <h2 class="letter-salutation">Samira,</h2>
+
+          <div class="letter-body">
+            <p class="letter-paragraph">
+              Sé que estos días no han sido fáciles, que el cuerpo duele y que estar en medio de una recuperación cansa el alma. Me duele no poder estar ahí al lado tuyo para cuidarte en persona, para sacarte una sonrisa de frente o simplemente acompañarte en silencio mientras pasa el malestar.
+            </p>
+            <p class="letter-paragraph">
+              Pero la distancia no me impide querer estar presente. Hice este rincón para ti porque quiero recordarte lo <span class="letter-highlight">increíblemente valiosa, fuerte y especial</span> que eres. No imaginas cuánto me importas y lo mucho que me gustas; desde que llegaste, hasta los días más simples se sienten diferentes solo por hablar contigo.
+            </p>
+            <p class="letter-paragraph">
+              Esta es mi forma de abrazarte a la distancia, de recordarte que no estás sola y de hacerte sentir lo querida que eres. Muy pronto vas a salir de esto totalmente recuperada, llena de vida otra vez, y aquí voy a estar esperando verte bien.
+            </p>
+            <p class="letter-paragraph">
+              <span class="letter-emphasis">Recupérate pronto, mi negrita. Te pienso mucho.</span>
+            </p>
+          </div>
+
+          <div class="letter-footer">
+            <div class="letter-signature">— José Andrés</div>
+            <div class="letter-subsig">Tu paciente favorito y quien más te piensa</div>
+          </div>
+
+          <!-- Card Actions -->
+          <div class="card-actions">
+            <!-- Easter Egg: Sticker Denegado -->
+            <button class="btn-action-pill primary" id="stickerBtn">
+              <span>🎁 Cobrar stickers pendientes</span>
+            </button>
+
+            <!-- Copy/Save Letter -->
+            <button class="btn-action-pill" id="copyBtn">
+              <span>💌 Guardar dedicatoria</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Footer Replay Button -->
+        <footer class="experience-footer">
+          <button class="footer-link-btn" id="replayBtn">
+            <span>🌸 Volver a florecer</span>
+          </button>
+        </footer>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Easter Egg Modal: Sticker Denegado -->
+  <div class="modal-overlay" id="stickerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title"><span>🚫</span> Transacción Rechazada</h3>
+        <button class="modal-close-btn" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 0.75rem; font-weight: 600; color: #fff;">
+          Error 403: Acceso no autorizado al repertorio de stickers.
+        </p>
+        <p style="margin-bottom: 0.75rem;">
+          Se intentó realizar el cobro de stickers pendientes por parte de <strong>Samira</strong>, pero el sistema detectó que se los guarda exclusivamente para burlarse en el momento oportuno.
+        </p>
+        <div style="background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.3); border-radius: 12px; padding: 0.85rem; font-size: 0.82rem; color: #fda4af;">
+          💡 <strong>Diagnóstico clínico:</strong> Caso severo de tacañería con los stickers de micos. Tratamiento recomendado: seguir consintiéndola hasta que ceda.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-action secondary btn-modal-close">Aceptar mi destino</button>
+        <button class="btn-modal-action primary" id="retryStickerBtn">Insistir por las malas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/particles.js"></script>
+  <script src="scripts/flowers.js"></script>
+  <script src="scripts/interactions.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

@@ -18,6 +18,17 @@ window.SAMI_GIFT_DATA = {
   // Timestamps exactos en hora de Colombia (America/Bogota, UTC-5)
   midnightTargetISO: '2027-01-01T00:00:00-05:00',
 
+  // Sobre Secreto del Primer Encuentro (1 de Febrero de 2027)
+  firstMeetingSecret: {
+    targetISO: '2027-02-01T00:00:00-05:00',
+    dateDisplay: '1 de Febrero de 2027',
+    headline: 'Nos veremos por primera vez 🤍',
+    message:
+      'Después de más de diez mil mensajes, 796 notas de voz, videollamadas hasta medianoche y 62 km entre Los Monos y Moñitos... el 1 de febrero por fin dejaremos las pantallas atrás para mirarnos a los ojos en persona. Ve guardando ese día en tu corazón, mi morena linda, porque te debo el abrazo largo (de 1.95 m a 1.60 m), el beso en la frente y esa pregunta especial que te quiero hacer de frente.',
+    waText:
+      '¡Acabo de abrir el sobre secreto! 💌✨ Qué emoción, amor mío... cuenta conmigo: el 1 de febrero nos vemos por primera vez 🤍'
+  },
+
   // Sistema Anti-Trampa Juguetón (toasts al tocar el candado antes de las 12:00 a. m.)
   antiCheatToasts: [
     'Ey, sin hacer trampa, Sami 👀 Te dije esta mañana que solo se abre a las 12.',

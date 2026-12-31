@@ -16,7 +16,8 @@
     capsules: 'sami_nye2027_capsules_v1',
     vouchers: 'sami_nye2027_vouchers_v1',
     cheats: 'sami_nye2027_cheats_v1',
-    hugSent: 'sami_nye2027_hug_v1'
+    hugSent: 'sami_nye2027_hug_v1',
+    febEnvelope: 'sami_nye2027_feb_envelope_v1'
   };
 
   // Referencias del DOM
@@ -49,6 +50,19 @@
     replayFireworksBtn: document.getElementById('replayFireworksBtn'),
     letterParagraphs: document.getElementById('letterParagraphs'),
     letterSignoff: document.getElementById('letterSignoff'),
+    envelopeStage: document.getElementById('envelopeStage'),
+    envelopePromptDesc: document.getElementById('envelopePromptDesc'),
+    openFebEnvelopeBtn: document.getElementById('openFebEnvelopeBtn'),
+    febBigDate: document.getElementById('febBigDate'),
+    febHeadline: document.getElementById('febHeadline'),
+    febBody: document.getElementById('febBody'),
+    febCountdownLabel: document.getElementById('febCountdownLabel'),
+    febDays: document.getElementById('febDays'),
+    febHours: document.getElementById('febHours'),
+    febMins: document.getElementById('febMins'),
+    febSecs: document.getElementById('febSecs'),
+    febConfirmWaBtn: document.getElementById('febConfirmWaBtn'),
+    febRefoldBtn: document.getElementById('febRefoldBtn'),
     storyTimeline: document.getElementById('storyTimeline'),
     callsShowcase: document.getElementById('callsShowcase'),
     photoGalleryGrid: document.getElementById('photoGalleryGrid'),
@@ -860,6 +874,124 @@
     showToast('🛠️ Modo Vista Previa activado para José Andrés');
   }
 
+  /* ========================================================================
+     SOBRE SECRETO DEL 1 DE FEBRERO (PRIMER ENCUENTRO + CONTADOR EN VIVO)
+     ======================================================================== */
+  let febCountdownTimer = null;
+
+  function updateFebCountdown() {
+    if (!DATA.firstMeetingSecret) return;
+    const target = new Date(DATA.firstMeetingSecret.targetISO).getTime();
+    const diff = target - Date.now();
+
+    if (diff <= 0) {
+      if (els.febDays) els.febDays.textContent = '00';
+      if (els.febHours) els.febHours.textContent = '00';
+      if (els.febMins) els.febMins.textContent = '00';
+      if (els.febSecs) els.febSecs.textContent = '00';
+      if (els.febCountdownLabel) {
+        els.febCountdownLabel.textContent = '¡Llegó el día de vernos por primera vez! ✨';
+      }
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    if (els.febDays) els.febDays.textContent = pad2(days);
+    if (els.febHours) els.febHours.textContent = pad2(hours);
+    if (els.febMins) els.febMins.textContent = pad2(mins);
+    if (els.febSecs) els.febSecs.textContent = pad2(secs);
+  }
+
+  function setupFirstMeetingEnvelope() {
+    const cfg = DATA.firstMeetingSecret;
+    if (!cfg || !els.envelopeStage || !els.openFebEnvelopeBtn) return;
+
+    if (els.febBigDate) els.febBigDate.textContent = cfg.dateDisplay;
+    if (els.febHeadline) els.febHeadline.textContent = cfg.headline;
+    if (els.febBody) els.febBody.textContent = cfg.message;
+
+    updateFebCountdown();
+    if (febCountdownTimer) clearInterval(febCountdownTimer);
+    febCountdownTimer = window.setInterval(updateFebCountdown, 1000);
+
+    const openEnvelope = (animate = true) => {
+      if (els.envelopeStage.classList.contains('is-opened')) return;
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.febEnvelope, 'true');
+      } catch (e) {}
+
+      if (els.openFebEnvelopeBtn) {
+        els.openFebEnvelopeBtn.setAttribute('aria-expanded', 'true');
+      }
+      if (els.envelopePromptDesc) {
+        els.envelopePromptDesc.textContent = '¡Sobre abierto! Guarda esta fecha en tu corazón ✨';
+      }
+
+      if (!animate) {
+        els.envelopeStage.classList.add('is-opened');
+        return;
+      }
+
+      vibrate([40, 60, 100]);
+      if (window.samiAudio) {
+        window.samiAudio.playSparkleChime();
+        window.setTimeout(() => window.samiAudio.playEmbraceComplete(), 220);
+      }
+
+      const rect = els.openFebEnvelopeBtn.getBoundingClientRect();
+      if (window.samiSky) {
+        window.samiSky.burstConfettiAt(
+          rect.left + rect.width / 2,
+          rect.top + rect.height * 0.5,
+          65
+        );
+      }
+
+      els.envelopeStage.classList.add('is-opening');
+      window.setTimeout(() => {
+        els.envelopeStage.classList.remove('is-opening');
+        els.envelopeStage.classList.add('is-opened');
+        showToast('💌 ¡1 de Febrero: nos vemos por primera vez! ✨', 4000);
+      }, 420);
+    };
+
+    const closeEnvelope = () => {
+      els.envelopeStage.classList.remove('is-opened', 'is-opening');
+      if (els.openFebEnvelopeBtn) {
+        els.openFebEnvelopeBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (els.envelopePromptDesc) {
+        els.envelopePromptDesc.textContent = 'Toca el sello dorado para abrir este sobre y descubrir el día que tanto esperamos.';
+      }
+      vibrate(18);
+      if (window.samiAudio) window.samiAudio.playCardFlip();
+    };
+
+    els.openFebEnvelopeBtn.addEventListener('click', () => openEnvelope(true));
+
+    if (els.febRefoldBtn) {
+      els.febRefoldBtn.addEventListener('click', closeEnvelope);
+    }
+
+    if (els.febConfirmWaBtn) {
+      els.febConfirmWaBtn.addEventListener('click', () => {
+        vibrate([30, 50]);
+        if (window.samiAudio) window.samiAudio.playVoucherClaim();
+        const url = `https://wa.me/?text=${encodeURIComponent(cfg.waText)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    if (localStorage.getItem(STORAGE_KEYS.febEnvelope) === 'true') {
+      openEnvelope(false);
+    }
+  }
+
   function resetToLockedRealMode() {
     try {
       localStorage.removeItem(STORAGE_KEYS.unlocked);
@@ -867,6 +999,7 @@
       localStorage.removeItem(STORAGE_KEYS.vouchers);
       localStorage.removeItem(STORAGE_KEYS.cheats);
       localStorage.removeItem(STORAGE_KEYS.hugSent);
+      localStorage.removeItem(STORAGE_KEYS.febEnvelope);
     } catch (e) {}
 
     isUnlocked = false;
@@ -888,6 +1021,11 @@
 
     document.querySelectorAll('.letter-p').forEach((p) => p.classList.remove('is-revealed'));
     if (els.letterSignoff) els.letterSignoff.classList.remove('is-revealed');
+    if (els.envelopeStage) els.envelopeStage.classList.remove('is-opened', 'is-opening');
+    if (els.openFebEnvelopeBtn) els.openFebEnvelopeBtn.setAttribute('aria-expanded', 'false');
+    if (els.envelopePromptDesc) {
+      els.envelopePromptDesc.textContent = 'Toca el sello dorado para abrir este sobre y descubrir el día que tanto esperamos.';
+    }
     if (els.hugResultMsg) els.hugResultMsg.classList.remove('is-visible');
     if (els.hugHoldBtn) els.hugHoldBtn.classList.remove('is-completed');
     if (els.hugIcon) els.hugIcon.textContent = '🤍';
@@ -961,6 +1099,7 @@
      ======================================================================== */
   function init() {
     renderLetter();
+    setupFirstMeetingEnvelope();
     renderTimeline();
     renderCallsShowcase();
     renderPhotoGallery();

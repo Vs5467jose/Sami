@@ -245,6 +245,68 @@
         </footer>
       </article>
 
+      <!-- 1.5. Sobre Secreto Interactivo: 1 de Febrero (Primer Encuentro) -->
+      <section class="secret-envelope-section" id="firstMeetingSection" aria-labelledby="firstMeetingHeading">
+        <div class="section-header secret-envelope-header">
+          <span class="section-kicker">Posdata secreta · Solo para ti</span>
+          <h3 class="section-title" id="firstMeetingHeading">Guardo una fecha especial aquí dentro 💌</h3>
+          <p class="section-desc" id="envelopePromptDesc">Toca el sello dorado para abrir este sobre y descubrir el día que tanto esperamos.</p>
+        </div>
+
+        <div class="envelope-stage" id="envelopeStage">
+          <!-- Estado Cerrado: Sobre de Cristal con Solapa 3D y Sello de Cera -->
+          <button type="button" class="envelope-sealed-btn" id="openFebEnvelopeBtn" aria-expanded="false" aria-controls="febLetterReveal">
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-inner-lines" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">
+              <span class="wax-seal-heart">🤍</span>
+            </span>
+            <span class="envelope-label">Para Samira · Toca el sello para abrir</span>
+          </button>
+
+          <!-- Estado Abierto: Tarjeta Editorial del 1 de Febrero + Contador Regresivo -->
+          <article class="feb-reveal-card" id="febLetterReveal" aria-live="polite">
+            <span class="feb-kicker">✦ Fecha marcada en el corazón ✦</span>
+            <div class="feb-big-date" id="febBigDate">1 de Febrero de 2027</div>
+            <h4 class="feb-headline" id="febHeadline">Nos veremos por primera vez 🤍</h4>
+            <p class="feb-body" id="febBody"></p>
+
+            <!-- Mini Contador Regresivo hacia el 1 de Febrero -->
+            <div class="feb-countdown-wrap">
+              <span class="feb-countdown-label" id="febCountdownLabel">Cuenta regresiva para verte a los ojos</span>
+              <div class="feb-countdown-grid" role="timer" aria-label="Tiempo restante para el 1 de febrero de 2027">
+                <div class="feb-cd-cell">
+                  <span class="feb-cd-num" id="febDays">31</span>
+                  <span class="feb-cd-unit">Días</span>
+                </div>
+                <div class="feb-cd-cell">
+                  <span class="feb-cd-num" id="febHours">00</span>
+                  <span class="feb-cd-unit">Horas</span>
+                </div>
+                <div class="feb-cd-cell">
+                  <span class="feb-cd-num" id="febMins">00</span>
+                  <span class="feb-cd-unit">Min</span>
+                </div>
+                <div class="feb-cd-cell feb-cd-cell--accent">
+                  <span class="feb-cd-num" id="febSecs">00</span>
+                  <span class="feb-cd-unit">Seg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="feb-actions">
+              <button type="button" class="feb-confirm-btn" id="febConfirmWaBtn">
+                <span>💌</span>
+                <span>Nos vemos el 1 de febrero</span>
+              </button>
+              <button type="button" class="feb-refold-btn" id="febRefoldBtn">
+                <span>Cerrar sobre</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- 2. Cómo Empezamos y Hacia Dónde Vamos (Línea de Tiempo) -->
       <section class="section-block" aria-labelledby="timelineHeading">
         <div class="section-header">

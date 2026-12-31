@@ -373,6 +373,45 @@
         <div class="vouchers-stack" id="vouchersStack"></div>
       </section>
 
+      <!-- 7.5. Buzón "Tu Deseo de 2027 para Nosotros" -->
+      <section class="wish-mailbox-card" id="wishMailboxSection" aria-labelledby="wishMailboxHeading">
+        <div class="wish-header">
+          <span class="section-kicker">Buzón de estrellas · 11:11</span>
+          <h3 class="section-title" id="wishMailboxHeading">Tu Deseo de 2027 para Nosotros 🌠</h3>
+          <p class="section-desc">
+            Escribe aquí lo que sueñas o deseas para los dos en este nuevo año y envíamelo por WhatsApp para guardarlo apenas pasen las 12.
+          </p>
+        </div>
+
+        <div class="wish-chips" id="wishChips" aria-label="Ideas rápidas de deseo">
+          <button type="button" class="wish-chip" data-wish="Que nuestro primer encuentro el 1 de febrero sea inolvidable 🤍">✨ El 1 de febrero</button>
+          <button type="button" class="wish-chip" data-wish="Muchos paseos juntos entre Moñitos, Cereté y Los Monos en 2027 🌴">🌴 Paseos juntos</button>
+          <button type="button" class="wish-chip" data-wish="Seguir riéndonos juntos, cuidándonos y cumpliendo metas en este 2027 💞">💞 Seguir juntos</button>
+        </div>
+
+        <label class="sr-only" for="wishTextarea">Escribe tu deseo de 2027 para nosotros</label>
+        <div class="wish-input-wrap">
+          <textarea
+            id="wishTextarea"
+            class="wish-textarea"
+            rows="4"
+            maxlength="420"
+            placeholder="Escribe aquí tu deseo de Año Nuevo para nosotros, Sami..."
+          ></textarea>
+          <div class="wish-input-foot">
+            <span class="wish-saved-badge" id="wishSavedBadge">Se guarda automáticamente ✨</span>
+            <span class="wish-char-count" id="wishCharCount">0 / 420</span>
+          </div>
+        </div>
+
+        <button type="button" class="wish-send-btn" id="sendWishWaBtn">
+          <span>🌠</span>
+          <span>Enviárselo a José</span>
+        </button>
+
+        <p class="wish-sent-status" id="wishSentStatus" role="status" aria-live="polite"></p>
+      </section>
+
       <!-- 8. Botón "Abrazo de Medianoche a la Distancia" -->
       <section class="hug-card" aria-labelledby="hugHeading">
         <span class="section-kicker">Para acortar los 62 km</span>

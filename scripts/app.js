@@ -17,7 +17,9 @@
     vouchers: 'sami_nye2027_vouchers_v1',
     cheats: 'sami_nye2027_cheats_v1',
     hugSent: 'sami_nye2027_hug_v1',
-    febEnvelope: 'sami_nye2027_feb_envelope_v1'
+    febEnvelope: 'sami_nye2027_feb_envelope_v1',
+    wishText: 'sami_nye2027_wish_text_v1',
+    wishSent: 'sami_nye2027_wish_sent_v1'
   };
 
   // Referencias del DOM
@@ -69,6 +71,14 @@
     spotifyCardsList: document.getElementById('spotifyCardsList'),
     memoriesGrid: document.getElementById('memoriesGrid'),
     vouchersStack: document.getElementById('vouchersStack'),
+
+    wishMailboxSection: document.getElementById('wishMailboxSection'),
+    wishChips: document.getElementById('wishChips'),
+    wishTextarea: document.getElementById('wishTextarea'),
+    wishSavedBadge: document.getElementById('wishSavedBadge'),
+    wishCharCount: document.getElementById('wishCharCount'),
+    sendWishWaBtn: document.getElementById('sendWishWaBtn'),
+    wishSentStatus: document.getElementById('wishSentStatus'),
 
     hugHoldBtn: document.getElementById('hugHoldBtn'),
     hugRingProgress: document.getElementById('hugRingProgress'),
@@ -992,6 +1002,109 @@
     }
   }
 
+  /* ========================================================================
+     BUZÓN "TU DESEO DE 2027 PARA NOSOTROS" (WHATSAPP + ESTRELLA FUGAZ)
+     ======================================================================== */
+  function setupWishMailbox() {
+    const textarea = els.wishTextarea;
+    const sendBtn = els.sendWishWaBtn;
+    if (!textarea || !sendBtn) return;
+
+    const updateCount = () => {
+      const len = textarea.value.length;
+      if (els.wishCharCount) els.wishCharCount.textContent = `${len} / 420`;
+    };
+
+    const savedText = localStorage.getItem(STORAGE_KEYS.wishText) || '';
+    const wasSent = localStorage.getItem(STORAGE_KEYS.wishSent) === 'true';
+
+    if (savedText) {
+      textarea.value = savedText;
+      updateCount();
+    }
+
+    if (wasSent && els.wishSentStatus) {
+      els.wishSentStatus.textContent = '✨ Tu deseo de 2027 ya quedó guardado en el cielo. Puedes editarlo y volverlo a enviar cuando quieras 🤍';
+      els.wishSentStatus.classList.add('is-visible');
+    }
+
+    textarea.addEventListener('input', () => {
+      updateCount();
+      try {
+        localStorage.setItem(STORAGE_KEYS.wishText, textarea.value);
+      } catch (e) {}
+      if (els.wishSavedBadge) {
+        els.wishSavedBadge.textContent = textarea.value.trim()
+          ? 'Guardado ✨'
+          : 'Se guarda automáticamente ✨';
+      }
+    });
+
+    if (els.wishChips) {
+      els.wishChips.querySelectorAll('.wish-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const text = chip.getAttribute('data-wish') || '';
+          if (!text) return;
+          const current = textarea.value.trim();
+          textarea.value = current ? `${current} ${text}` : text;
+          textarea.value = textarea.value.slice(0, 420);
+          updateCount();
+          try {
+            localStorage.setItem(STORAGE_KEYS.wishText, textarea.value);
+          } catch (e) {}
+          vibrate(15);
+          if (window.samiAudio) window.samiAudio.playCardFlip();
+          textarea.focus();
+        });
+      });
+    }
+
+    sendBtn.addEventListener('click', () => {
+      const wish = textarea.value.trim();
+      if (!wish) {
+        vibrate([25, 40, 25]);
+        if (window.samiAudio) window.samiAudio.playDenyLock();
+        if (els.wishMailboxSection) {
+          els.wishMailboxSection.classList.remove('is-shaking');
+          void els.wishMailboxSection.offsetWidth;
+          els.wishMailboxSection.classList.add('is-shaking');
+        }
+        showToast('Escribe primero tu deseo de 2027, mi reina ✨');
+        textarea.focus();
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.wishText, wish);
+        localStorage.setItem(STORAGE_KEYS.wishSent, 'true');
+      } catch (e) {}
+
+      vibrate([35, 50, 80]);
+      if (window.samiAudio) window.samiAudio.playVoucherClaim();
+
+      const rect = sendBtn.getBoundingClientRect();
+      if (window.samiSky) {
+        window.samiSky.burstConfettiAt(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          56
+        );
+        window.samiSky.spawnShootingStar();
+      }
+
+      if (els.wishSentStatus) {
+        els.wishSentStatus.textContent = '🌠 Deseo lanzado al cielo del 2027 y listo en WhatsApp para José ✨';
+        els.wishSentStatus.classList.add('is-visible');
+      }
+
+      showToast('🌠 Abriendo WhatsApp con tu deseo de 2027...', 3200);
+
+      const fullWaMessage = `🌠 Mi deseo de 2027 para nosotros, amor mío:\n\n"${wish}"\n\n— Samira 🤍✨`;
+      const url = `https://wa.me/?text=${encodeURIComponent(fullWaMessage)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
   function resetToLockedRealMode() {
     try {
       localStorage.removeItem(STORAGE_KEYS.unlocked);
@@ -1000,6 +1113,8 @@
       localStorage.removeItem(STORAGE_KEYS.cheats);
       localStorage.removeItem(STORAGE_KEYS.hugSent);
       localStorage.removeItem(STORAGE_KEYS.febEnvelope);
+      localStorage.removeItem(STORAGE_KEYS.wishText);
+      localStorage.removeItem(STORAGE_KEYS.wishSent);
     } catch (e) {}
 
     isUnlocked = false;
@@ -1026,6 +1141,9 @@
     if (els.envelopePromptDesc) {
       els.envelopePromptDesc.textContent = 'Toca el sello dorado para abrir este sobre y descubrir el día que tanto esperamos.';
     }
+    if (els.wishTextarea) els.wishTextarea.value = '';
+    if (els.wishCharCount) els.wishCharCount.textContent = '0 / 420';
+    if (els.wishSentStatus) els.wishSentStatus.classList.remove('is-visible');
     if (els.hugResultMsg) els.hugResultMsg.classList.remove('is-visible');
     if (els.hugHoldBtn) els.hugHoldBtn.classList.remove('is-completed');
     if (els.hugIcon) els.hugIcon.textContent = '🤍';
@@ -1108,6 +1226,7 @@
     renderArchiveCapsules();
     renderMemories();
     renderVouchers();
+    setupWishMailbox();
     updateCheatCounterUI();
     setupAudioControls();
     setupLightbox();
